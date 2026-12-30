@@ -17,8 +17,28 @@ if (themeBtn) {
   });
 }
 
-/* 2. Scroll-Aware Floating Navbar (9/12 -> 6/12 on scroll down, expands on scroll up) */
+/* 2. Scroll-Aware Floating Navbar + Mobile Drawer */
 const navbar = document.getElementById("navbar");
+const mobileBtn = document.getElementById("mobile-menu-btn");
+const mobileDrawer = document.getElementById("mobile-drawer");
+
+if (mobileBtn && mobileDrawer) {
+  mobileBtn.addEventListener("click", () => {
+    const open = mobileDrawer.classList.toggle("is-open");
+    mobileBtn.setAttribute("aria-expanded", String(open));
+    mobileDrawer.setAttribute("aria-hidden", String(!open));
+    mobileBtn.textContent = open ? "✕" : "☰";
+  });
+  mobileDrawer.querySelectorAll(".drawer-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileDrawer.classList.remove("is-open");
+      mobileBtn.setAttribute("aria-expanded", "false");
+      mobileDrawer.setAttribute("aria-hidden", "true");
+      mobileBtn.textContent = "☰";
+    });
+  });
+}
+
 let lastY = window.scrollY;
 window.addEventListener(
   "scroll",
