@@ -467,6 +467,235 @@ img {
   text-transform: uppercase;
 }
 
+/* Reelmark-Style Curved Perspective Carousel + Niche Bundle Modal */
+.reel-section {
+  padding: 88px 0 72px;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.reel-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 24px;
+}
+
+.reel-header .lead {
+  margin: 12px auto 0;
+}
+
+.reel-cards {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 42vw, 430px);
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.reel-cards.dragging {
+  cursor: grabbing;
+}
+
+.reel-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  will-change: transform, clip-path;
+  display: block;
+}
+
+.reel-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  filter: brightness(0.76);
+  transition: transform 0.4s ease, filter 0.3s ease;
+}
+
+.reel-card:hover img {
+  transform: scale(1.06);
+  filter: brightness(0.9);
+}
+
+.reel-card.is-bundle::before,
+.reel-card.is-bundle::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid color-mix(in srgb, var(--action) 55%, transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.reel-card.is-bundle::after {
+  inset: 12px;
+  border-color: color-mix(in srgb, var(--fg) 24%, transparent);
+}
+
+.reel-card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(7, 9, 14, 0.25) 0%, rgba(7, 9, 14, 0.86) 100%);
+  pointer-events: none;
+}
+
+.reel-pill {
+  align-self: flex-start;
+  padding: 5px 10px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--action);
+  color: var(--action);
+}
+
+.reel-meta h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: #f4f6fa;
+  line-height: 1.15;
+}
+
+.reel-meta span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(244, 246, 250, 0.75);
+}
+
+.reel-footer-note {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Bundle Modal */
+.bundle-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.bundle-modal.is-open {
+  display: flex;
+}
+
+.bundle-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 7, 11, 0.82);
+  backdrop-filter: blur(12px);
+}
+
+.bundle-dialog {
+  position: relative;
+  z-index: 2;
+  width: min(960px, 94vw);
+  max-height: 86dvh;
+  overflow-y: auto;
+  background: var(--bg);
+  border: 1px solid var(--action);
+  padding: 28px;
+  animation: bundlePop 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+@keyframes bundlePop {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.bundle-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.bundle-dialog-head h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+}
+
+.bundle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.bundle-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.bundle-item:hover {
+  border-color: var(--action);
+  transform: translateY(-4px);
+}
+
+.bundle-item img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.bundle-item-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.bundle-item-body h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.bundle-item-body p {
+  font-size: 0.86rem;
+  color: var(--muted);
+  flex: 1;
+}
+
 /* Standard Section Padding */
 .section {
   padding: 96px 0;

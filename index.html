@@ -141,50 +141,59 @@
         </div>
       </section>
 
-      <!-- 03. End-to-End Process (Glowcard Style) -->
-      <section class="section" id="process">
+      <!-- 03. Reelmark-Style Curved Interactive Niche Carousel (Bundled + Direct Cards) -->
+      <section class="reel-section" id="process">
         <div class="container">
-          <div class="section-header reveal">
-            <div>
-              <span class="eyebrow">03 / HOW WE WORK TOGETHER</span>
-              <h2 class="section-h2">Handled End to End. Plain and Simple.</h2>
-            </div>
+          <div class="reel-header reveal">
+            <span class="eyebrow">03 / INTERACTIVE INDUSTRY DECK</span>
+            <h2 class="section-h2">Drag to Browse Every Niche.</h2>
             <p class="lead">
-              You tell me about your business and customers. I take care of the
-              rest in three clear stages.
+              Single-site niches open directly. Multi-site niches appear as a
+              stacked bundle: tap any bundle to fan out every live website in
+              that industry.
             </p>
           </div>
-          <div class="glow-grid">
-            <article class="glow-card reveal">
-              <div class="glow-step">STEP 01</div>
-              <h3>Plan &amp; Design for Your Industry</h3>
-              <p>
-                I study your customers, structure your pages clearly, and craft
-                a modern design tailored to your exact business: whether you
-                sell fine jewellery, move cargo, or book daily appointments.
-              </p>
-            </article>
-            <article class="glow-card reveal">
-              <div class="glow-step">STEP 02</div>
-              <h3>Build, Test &amp; Launch Smoothly</h3>
-              <p>
-                Every button, form, and page is tested on both phones and
-                desktops before going live. Your domain, fast hosting, and
-                inquiry channels are connected cleanly for you.
-              </p>
-            </article>
-            <article class="glow-card reveal">
-              <div class="glow-step">STEP 03</div>
-              <h3>After-Build Care Included</h3>
-              <p>
-                Need a new product photo, updated prices, seasonal banner, or a
-                quick fix? Just message me. I stay on call after launch so your
-                website always stays fresh and reliable.
-              </p>
-            </article>
-          </div>
+        </div>
+
+        <div
+          class="reel-cards"
+          id="reel-cards"
+          aria-label="Interactive industry websites carousel, drag to browse"
+        ></div>
+
+        <div class="reel-footer-note">
+          <span>Drag left or right · Tap a stacked bundle to expand</span>
         </div>
       </section>
+
+      <!-- Animated Bundle Modal -->
+      <div
+        class="bundle-modal"
+        id="bundle-modal"
+        aria-hidden="true"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="bundle-modal-title"
+      >
+        <div class="bundle-backdrop" id="bundle-backdrop"></div>
+        <div class="bundle-dialog">
+          <div class="bundle-dialog-head">
+            <div>
+              <span class="eyebrow" id="bundle-modal-eyebrow" style="margin-bottom: 4px">NICHE BUNDLE</span>
+              <h3 id="bundle-modal-title">Live Websites</h3>
+            </div>
+            <button
+              type="button"
+              class="icon-btn"
+              id="bundle-close"
+              aria-label="Close Bundle Modal"
+            >
+              ✕
+            </button>
+          </div>
+          <div class="bundle-grid" id="bundle-grid"></div>
+        </div>
+      </div>
 
       <!-- 04. After-Build Care Guarantee (Reed Bento Style) -->
       <section class="section" id="care">
