@@ -73,15 +73,15 @@ if (canvas) {
   );
   camera.position.set(0, 0.2, 6.2);
 
-  const keyLight = new THREE.DirectionalLight(0xfff4d6, 3.2);
+  const keyLight = new THREE.DirectionalLight(0xffe6f0, 3.2);
   keyLight.position.set(4, 6, 5);
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0xd4af37, 2.4);
+  const rimLight = new THREE.DirectionalLight(0xc84672, 2.8);
   rimLight.position.set(-5, 2, -3);
   scene.add(rimLight);
 
-  const fillLight = new THREE.AmbientLight(0xdbeafe, 0.9);
+  const fillLight = new THREE.AmbientLight(0x4c1d57, 1.1);
   scene.add(fillLight);
 
   const group = new THREE.Group();
@@ -92,32 +92,30 @@ if (canvas) {
 
   loader.load(GLB_URL, (gltf) => {
     const base = gltf.scene;
-    const goldMat = new THREE.MeshPhysicalMaterial({
-      color: 0xd4af37,
-      metalness: 0.92,
+    const roseMat = new THREE.MeshPhysicalMaterial({
+      color: 0xc84672,
+      metalness: 0.78,
       roughness: 0.14,
       clearcoat: 1,
       clearcoatRoughness: 0.08,
     });
-    const silverMat = new THREE.MeshPhysicalMaterial({
-      color: 0xe8ecf0,
-      metalness: 0.95,
+    const plumMat = new THREE.MeshPhysicalMaterial({
+      color: 0x581c87,
+      metalness: 0.85,
+      roughness: 0.14,
+      clearcoat: 1,
+    });
+    const obsidianMat = new THREE.MeshPhysicalMaterial({
+      color: 0x1a1026,
+      metalness: 0.9,
       roughness: 0.1,
       clearcoat: 1,
     });
-    const sapphireMat = new THREE.MeshPhysicalMaterial({
-      color: 0x3b82f6,
-      metalness: 0.25,
-      roughness: 0.08,
-      transmission: 0.72,
-      ior: 2.4,
-      thickness: 1.4,
-    });
 
     const configs = [
-      { pos: [0, 0.45, 0], scale: 1.45, mat: goldMat, rot: [0.3, 0.4, 0.1] },
-      { pos: [-2.3, 0.9, -1.1], scale: 0.95, mat: silverMat, rot: [-0.2, 0.8, 0.3] },
-      { pos: [2.4, 0.65, -0.9], scale: 1.05, mat: sapphireMat, rot: [0.4, -0.5, -0.2] },
+      { pos: [0, 0.45, 0], scale: 1.45, mat: roseMat, rot: [0.3, 0.4, 0.1] },
+      { pos: [-2.3, 0.9, -1.1], scale: 0.95, mat: plumMat, rot: [-0.2, 0.8, 0.3] },
+      { pos: [2.4, 0.65, -0.9], scale: 1.05, mat: obsidianMat, rot: [0.4, -0.5, -0.2] },
     ];
 
     configs.forEach((cfg) => {
@@ -474,10 +472,14 @@ if (reelWrap) {
     const dt = lastT == null ? 0 : Math.max(0, Math.min(0.1, (t - lastT) / 1000));
     lastT = t;
     const R = reelWrap.getBoundingClientRect();
+    if (R.width < 10) {
+      requestAnimationFrame(tick);
+      return;
+    }
     const m = mobile.matches;
-    const u = m ? R.width / 540 : R.width / 1440;
+    const u = m ? Math.max(R.width / 460, 0.72) : R.width / 1440;
     const cx = R.width / 2;
-    const span = 700 * u;
+    const span = (m ? 380 : 700) * u;
     if (!drag) {
       if (Math.abs(vel) > 1) {
         offset += vel * dt;
@@ -487,26 +489,26 @@ if (reelWrap) {
       }
       if (!reduce) offset += SPEED * u * dt;
     }
-    const pitch = 210 * u;
+    const pitch = (m ? 220 : 230) * u;
     const L = pitch * N;
     const cy = R.height / 2;
     const H = (x) => {
-      const q = Math.min(1.2, Math.abs(x - cx) / span);
-      return (265 + 88 * Math.pow(q, 2.4)) * u;
+      const q = Math.min(1.15, Math.abs(x - cx) / span);
+      return (m ? 235 + 48 * Math.pow(q, 2.2) : 275 + 88 * Math.pow(q, 2.4)) * u;
     };
 
     for (let i = 0; i < N; i++) {
-      const xl0 = (((i * pitch - offset) % L) + L) % L - pitch * 2;
+      const xl0 = (((i * pitch - offset) % L) + L) % L - pitch * 1.5;
       const tt = xl0 - cx;
-      const x = cx + tt * (1 + 0.08 * (tt / span) * (tt / span));
-      const d = Math.min(1.2, Math.abs(x - cx) / span);
-      const W = (182 + 44 * d * d) * u;
+      const x = cx + tt * (1 + 0.075 * (tt / span) * (tt / span));
+      const d = Math.min(1.15, Math.abs(x - cx) / span);
+      const W = (m ? 195 + 24 * d * d : 202 + 44 * d * d) * u;
       const xl = x - W / 2;
       const xr = x + W / 2;
       const hl = H(xl);
       const hr = H(xr);
       const hm = Math.max(hl, hr);
-      const yc = cy - 10 * d * d * u;
+      const yc = cy - 8 * d * d * u;
       const el = cardEls[i];
       el.style.width = `${W}px`;
       el.style.height = `${hm}px`;
