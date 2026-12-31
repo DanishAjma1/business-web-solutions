@@ -1,6 +1,3 @@
-import * as THREE from "https://esm.sh/three@0.174.0";
-import { GLTFLoader } from "https://esm.sh/three@0.174.0/examples/jsm/loaders/GLTFLoader.js";
-
 /* 1. Theme Toggle */
 const root = document.documentElement;
 const themeBtn = document.getElementById("theme-toggle");
@@ -57,6 +54,10 @@ window.addEventListener(
 
 /* 3. Real Verified .GLB 3D Hero (Coinwise Style, Zero Cartoon Primitives) */
 const canvas = document.getElementById("hero-canvas");
+// Loaded on demand so a slow or blocked CDN can't break the rest of the page
+async function initHero() {
+  const THREE = await import("https://esm.sh/three@0.174.0");
+  const { GLTFLoader } = await import("https://esm.sh/three@0.174.0/examples/jsm/loaders/GLTFLoader.js");
 if (canvas) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
@@ -73,15 +74,19 @@ if (canvas) {
   );
   camera.position.set(0, 0.2, 6.2);
 
-  const keyLight = new THREE.DirectionalLight(0xffe6f0, 3.2);
+  const keyLight = new THREE.DirectionalLight(0x96c6ea, 3.6);
   keyLight.position.set(4, 6, 5);
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0xc84672, 2.8);
+  const rimLight = new THREE.DirectionalLight(0xf187fb, 3.4);
   rimLight.position.set(-5, 2, -3);
   scene.add(rimLight);
 
-  const fillLight = new THREE.AmbientLight(0x4c1d57, 1.1);
+  const blueLight = new THREE.PointLight(0x439cfb, 3.0, 20);
+  blueLight.position.set(3, -2, 4);
+  scene.add(blueLight);
+
+  const fillLight = new THREE.AmbientLight(0xb597f6, 1.3);
   scene.add(fillLight);
 
   const group = new THREE.Group();
@@ -92,30 +97,30 @@ if (canvas) {
 
   loader.load(GLB_URL, (gltf) => {
     const base = gltf.scene;
-    const roseMat = new THREE.MeshPhysicalMaterial({
-      color: 0xc84672,
+    const blueMat = new THREE.MeshPhysicalMaterial({
+      color: 0x439cfb,
+      metalness: 0.72,
+      roughness: 0.12,
+      clearcoat: 1,
+      clearcoatRoughness: 0.06,
+    });
+    const pinkMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf187fb,
       metalness: 0.78,
       roughness: 0.14,
       clearcoat: 1,
-      clearcoatRoughness: 0.08,
     });
-    const plumMat = new THREE.MeshPhysicalMaterial({
-      color: 0x581c87,
+    const lavenderMat = new THREE.MeshPhysicalMaterial({
+      color: 0xb597f6,
       metalness: 0.85,
-      roughness: 0.14,
-      clearcoat: 1,
-    });
-    const obsidianMat = new THREE.MeshPhysicalMaterial({
-      color: 0x1a1026,
-      metalness: 0.9,
-      roughness: 0.1,
+      roughness: 0.12,
       clearcoat: 1,
     });
 
     const configs = [
-      { pos: [0, 0.45, 0], scale: 1.45, mat: roseMat, rot: [0.3, 0.4, 0.1] },
-      { pos: [-2.3, 0.9, -1.1], scale: 0.95, mat: plumMat, rot: [-0.2, 0.8, 0.3] },
-      { pos: [2.4, 0.65, -0.9], scale: 1.05, mat: obsidianMat, rot: [0.4, -0.5, -0.2] },
+      { pos: [-3.1, 0.85, -1.1], scale: 0.95, mat: pinkMat, rot: [-0.2, 0.8, 0.3] },
+      { pos: [0.15, 0.1, -0.2], scale: 1.35, mat: blueMat, rot: [0.3, 0.4, 0.1] },
+      { pos: [3.2, -0.55, -0.9], scale: 1.05, mat: lavenderMat, rot: [0.4, -0.5, -0.2] },
     ];
 
     configs.forEach((cfg) => {
@@ -165,144 +170,27 @@ if (canvas) {
   animate();
 }
 
-/* 4. 360dvh Sticky Flagship Scroll-Story */
-const storyChapters = [
-  {
-    eyebrow: "01 / LUXURY JEWELLERY",
-    title: "Aurelia Sovereign Gold House",
-    desc: "A luxury gold and bespoke jewellery website built to turn browsers into private showroom appointments and direct WhatsApp inquiries.",
-    outcomes: [
-      "Named gold pieces with instant inquiry buttons",
-      "English and Arabic bilingual experience for UAE buyers",
-      "Built-in private Admin POS counter for daily store sales",
-    ],
-    img: "images/jewellery.jpg",
-    badge: "Live Storefront + Admin POS",
-    url: "https://aurelia-sovereign-gold-house.vercel.app",
-  },
-  {
-    eyebrow: "02 / FREIGHT & LOGISTICS",
-    title: "Al-Masar Logistics UAE",
-    desc: "A complete bilingual UAE freight and relocation platform designed so business clients can request accurate shipping quotes in seconds.",
-    outcomes: [
-      "Quick quote form with From, To, Weight, and Cargo Type",
-      "Clear service breakdown for sea, air, and UAE relocations",
-      "Fast mobile experience for on-the-go operations managers",
-    ],
-    img: "images/logistics.jpg",
-    badge: "Bilingual UAE Logistics Platform",
-    url: "https://al-masar-logistics.vercel.app",
-  },
-  {
-    eyebrow: "03 / RESTAURANTS & DINING",
-    title: "Ember & Oak + Papa's Pizza",
-    desc: "Mouth-watering digital menus and ordering flows built to increase direct orders without paying heavy third-party commissions.",
-    outcomes: [
-      "Visual menu categories that load fast on every phone",
-      "Direct table booking, takeaway, and POS workflow support",
-      "Easy seasonal menu and price updates handled for you",
-    ],
-    img: "images/restaurant.jpg",
-    badge: "Hospitality & Direct Ordering",
-    url: "https://ai-driven-resturant.vercel.app",
-  },
-  {
-    eyebrow: "04 / AGENCIES & AUTOMATION",
-    title: "Omnipulse & MarketFlow UK",
-    desc: "High-converting agency websites paired with automated lead capture so inquiries go straight to your team without manual chasing.",
-    outcomes: [
-      "Clear service positioning that wins higher-value retainers",
-      "Automated follow-up workflows and client dashboards",
-      "Ongoing hosting, speed, and content updates included",
-    ],
-    img: "images/agency.jpg",
-    badge: "Agency Growth & Workflows",
-    url: "https://omnipulse-web.vercel.app",
-  },
-  {
-    eyebrow: "05 / CLINICS & BOOKINGS",
-    title: "Smart Dental Clinic & Salon Booking",
-    desc: "Calm, trustworthy websites for clinics, salons, and fitness clubs where clients book their own appointments 24/7.",
-    outcomes: [
-      "Simple online appointment booking with zero phone tag",
-      "Clear treatment lists, pricing, and location directions",
-      "Reliable uptime and security handled continuously",
-    ],
-    img: "images/clinic.jpg",
-    badge: "24/7 Client Scheduling",
-    url: "https://dentist-clinic-appointment.vercel.app",
-  },
-];
-
-const storySection = document.getElementById("story-section");
-const storyEyebrow = document.getElementById("story-eyebrow");
-const storyTitle = document.getElementById("story-title");
-const storyDesc = document.getElementById("story-desc");
-const storyOutcomes = document.getElementById("story-outcomes");
-const storyImg = document.getElementById("story-img");
-const storyBadge = document.getElementById("story-badge");
-const storyLink = document.getElementById("story-link");
-const storyProgress = document.getElementById("story-progress");
-const storyTabsWrap = document.getElementById("story-tabs");
-
-let activeChapter = -1;
-
-function renderChapter(idx) {
-  if (idx === activeChapter || !storyChapters[idx]) return;
-  activeChapter = idx;
-  const ch = storyChapters[idx];
-  if (storyEyebrow) storyEyebrow.textContent = ch.eyebrow;
-  if (storyTitle) storyTitle.textContent = ch.title;
-  if (storyDesc) storyDesc.textContent = ch.desc;
-  if (storyOutcomes) {
-    storyOutcomes.innerHTML = ch.outcomes.map((item) => `<li>${item}</li>`).join("");
-  }
-  if (storyImg) {
-    storyImg.src = ch.img;
-    storyImg.alt = ch.title;
-  }
-  if (storyBadge) storyBadge.textContent = ch.badge;
-  if (storyLink) storyLink.href = ch.url;
-  if (storyTabsWrap) {
-    Array.from(storyTabsWrap.children).forEach((btn, i) => {
-      btn.classList.toggle("active", i === idx);
-    });
-  }
 }
+initHero().catch((err) => console.warn("3D hero unavailable", err));
 
-if (storyTabsWrap) {
-  storyChapters.forEach((ch, idx) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "story-tab" + (idx === 0 ? " active" : "");
-    btn.textContent = `0${idx + 1}`;
-    btn.addEventListener("click", () => renderChapter(idx));
-    storyTabsWrap.appendChild(btn);
-  });
-}
-
-renderChapter(0);
-
-if (storySection) {
-  window.addEventListener(
-    "scroll",
-    () => {
-      const rect = storySection.getBoundingClientRect();
-      const total = storySection.offsetHeight - window.innerHeight;
-      if (total <= 0) return;
-      const progress = Math.min(Math.max(-rect.top / total, 0), 1);
-      if (storyProgress) {
-        storyProgress.style.width = `${Math.max(12, progress * 100)}%`;
-      }
-      const idx = Math.min(
-        storyChapters.length - 1,
-        Math.floor(progress * storyChapters.length)
-      );
-      renderChapter(idx);
-    },
-    { passive: true }
-  );
-}
+/* 4. Process steps scroll story */
+const story = document.getElementById("steps");
+const stepEls = document.querySelectorAll(".step");
+const tabEls = document.querySelectorAll(".story-tab");
+const bar = document.getElementById("story-progress");
+const onStory = () => {
+  const total = story.offsetHeight - window.innerHeight;
+  const p = Math.min(Math.max(-story.getBoundingClientRect().top / total, 0), 1);
+  const idx = Math.min(stepEls.length - 1, Math.floor(p * stepEls.length));
+  bar.style.width = `${Math.max(8, p * 100)}%`;
+  stepEls.forEach((el, i) => el.classList.toggle("active", i === idx));
+  tabEls.forEach((el, i) => el.classList.toggle("active", i === idx));
+};
+window.addEventListener("scroll", onStory, { passive: true });
+tabEls.forEach((btn, i) => btn.addEventListener("click", () => {
+  const total = story.offsetHeight - window.innerHeight;
+  window.scrollTo({ top: story.offsetTop + (total * (i + 0.5)) / stepEls.length, behavior: "smooth" });
+}));
 
 /* 5. Reelmark-Style Curved Perspective Carousel + Niche Bundle Modal */
 const reelNiches = [
@@ -487,7 +375,7 @@ if (reelWrap) {
       } else {
         vel = 0;
       }
-      if (!reduce) offset += SPEED * u * dt;
+      if (!reduce && !reelWrap.matches(":hover") && !bundleModal.classList.contains("is-open")) offset += SPEED * u * dt;
     }
     const pitch = (m ? 220 : 230) * u;
     const L = pitch * N;
@@ -531,11 +419,10 @@ if (reelWrap) {
     drag = { x: e.clientX, t: performance.now(), moved: 0 };
     wasDragged = false;
     vel = 0;
-    reelWrap.setPointerCapture(e.pointerId);
-    reelWrap.classList.add("dragging");
   });
   reelWrap.addEventListener("pointermove", (e) => {
     if (!drag) return;
+    if (e.pointerType === "mouse" && !e.buttons) { drag = null; return; }
     const dx = e.clientX - drag.x;
     const tt = performance.now();
     const dtt = Math.max(1, tt - drag.t);
@@ -544,7 +431,11 @@ if (reelWrap) {
     drag.x = e.clientX;
     drag.t = tt;
     drag.moved += Math.abs(dx);
-    if (drag.moved > 8) wasDragged = true;
+    if (drag.moved > 8 && !wasDragged) {
+      wasDragged = true;
+      reelWrap.setPointerCapture(e.pointerId);
+      reelWrap.classList.add("dragging");
+    }
   });
   const endDrag = () => {
     if (!drag) return;
@@ -555,19 +446,30 @@ if (reelWrap) {
   reelWrap.addEventListener("pointercancel", endDrag);
 }
 
-/* 6. All-Work Category Filter */
-const filterBtns = document.querySelectorAll(".filter-btn");
-const workCards = document.querySelectorAll(".work-card");
-
-filterBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const cat = btn.dataset.filter;
-    filterBtns.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    workCards.forEach((card) => {
-      const match = cat === "all" || card.dataset.category === cat;
-      card.style.display = match ? "flex" : "none";
-    });
+/* Package buttons fill the inquiry form */
+const plans = {
+  starter: ["starter", "Build and launch first, decide later", "I need a one-page website with our services, opening hours, map directions and WhatsApp/Call buttons."],
+  growth: ["growth", "Yes", "I need a multi-page website with booking or quote requests, a gallery and local search basics."],
+  suite: ["suite", "Yes", "I need a storefront with a product catalog, private admin/POS panel and inventory. Please include Arabic options."],
+  care: ["", "Yes", "I'd like monthly care: hosting, security, backups and content updates."],
+};
+let filled = "";
+document.querySelectorAll("[data-plan]").forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    const [plan, care, text] = plans[btn.dataset.plan];
+    const goal = document.getElementById("biz-goal");
+    const careEl = document.getElementById("biz-care");
+    document.getElementById("biz-plan").value = plan;
+    careEl.selectedIndex = care === "Yes" ? 0 : 1;
+    // never overwrite something the visitor typed
+    if (!goal.value.trim() || goal.value === filled) goal.value = filled = text;
+    const form = document.getElementById("contact-form");
+    form.classList.remove("flash");
+    void form.offsetWidth;
+    form.classList.add("flash");
+    document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+    document.getElementById("biz-name").focus({ preventScroll: true });
   });
 });
 
@@ -599,7 +501,7 @@ if (contactForm && formStatus) {
 
     const subject = encodeURIComponent(`Website Inquiry: ${name} (${industry})`);
     const body = encodeURIComponent(
-      `Business Name: ${name}\nIndustry: ${industry}\nContact (WhatsApp/Email): ${contact}\nAfter-Build Care: ${care}\n\nProject Goal:\n${goal}`
+      `Business Name: ${name}\nIndustry: ${industry}\nContact (WhatsApp/Email): ${contact}\nAfter-Build Care: ${care}\nPackage: ${document.getElementById("biz-plan").value || "Not sure yet"}\n\nProject Goal:\n${goal}`
     );
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=danishajmal@gmail.com&su=${subject}&body=${body}`;
     window.open(gmailUrl, "_blank", "noopener,noreferrer");
@@ -607,4 +509,175 @@ if (contactForm && formStatus) {
     formStatus.textContent = `Gmail compose opened for ${name}. Just press Send and I will reply within 24 hours.`;
     contactForm.reset();
   });
+}
+
+/* Live demo viewer */
+const demoSites = reelNiches.flatMap((n) => n.sites);
+const demoSelect = document.getElementById("demo-site");
+const demoStage = document.getElementById("demo-stage");
+const demoFrame = document.getElementById("demo-frame");
+const demoOpen = document.getElementById("demo-open");
+demoSites.forEach((s, i) => demoSelect.add(new Option(s.name, i)));
+let demoView = window.innerWidth < 760 ? "phone" : "desktop";
+let demoLive = false;
+function fitDemo() {
+  const w = demoView === "phone" ? 390 : 1280;
+  const h = demoView === "phone" ? 760 : 800;
+  const scale = Math.min(1, demoStage.parentElement.clientWidth / w);
+  demoFrame.style.cssText = `width:${w}px;height:${h}px;transform:scale(${scale})`;
+  demoStage.style.width = `${w * scale}px`;
+  demoStage.style.height = `${h * scale}px`;
+  document.querySelectorAll("[data-view]").forEach((b) => {
+    b.classList.toggle("active", b.dataset.view === demoView);
+    b.setAttribute("aria-pressed", String(b.dataset.view === demoView));
+  });
+}
+function showDemo() {
+  const site = demoSites[demoSelect.value];
+  demoOpen.href = site.url;
+  if (demoLive) demoFrame.src = site.url;
+}
+demoSelect.addEventListener("change", showDemo);
+document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => { demoView = b.dataset.view; fitDemo(); }));
+window.addEventListener("resize", fitDemo);
+fitDemo();
+showDemo();
+// load the embedded site only when the visitor gets close, to keep first load fast
+new IntersectionObserver(([entry], obs) => {
+  if (!entry.isIntersecting) return;
+  demoLive = true;
+  showDemo();
+  obs.disconnect();
+}, { rootMargin: "300px" }).observe(demoStage);
+
+/* Interactive Screencast-Style Solutions Accordion */
+const solData = [
+  {
+    tag: "LOCAL PRESENCE",
+    rows: [
+      ["Google Maps", "Connected"],
+      ["WhatsApp CTA", "One-Tap Live"],
+      ["Mobile Load", "Under 1.4s"],
+      ["Updates", "24h Turnaround"],
+    ],
+    cta: "See Live Examples ↗",
+    href: "#work",
+  },
+  {
+    tag: "STORES & CATALOGS",
+    rows: [
+      ["Named Pieces", "Filterable"],
+      ["Piece Inquiry", "Ask About Piece"],
+      ["Bilingual", "EN / Arabic"],
+      ["Commission", "0% Platform Fee"],
+    ],
+    cta: "Open Aurelia Gold ↗",
+    href: "https://aurelia-sovereign-gold-house.vercel.app",
+  },
+  {
+    tag: "BOOKING & QUOTES",
+    rows: [
+      ["Logistics Form", "From / To / Weight"],
+      ["Appointments", "24/7 Self-Book"],
+      ["App Fees", "Zero Commission"],
+      ["Lead Delivery", "Instant Email/WA"],
+    ],
+    cta: "Open Al-Masar Logistics ↗",
+    href: "https://al-masar-logistics.vercel.app",
+  },
+  {
+    tag: "ADMIN & POS",
+    rows: [
+      ["Counter Billing", "Live Receipts"],
+      ["Inventory", "Auto-Synced"],
+      ["Access", "Password-Gated"],
+      ["Device", "Phone & Desktop"],
+    ],
+    cta: "Request POS Demo →",
+    href: "#contact",
+  },
+  {
+    tag: "WEB APPS & WORKFLOWS",
+    rows: [
+      ["Client Portal", "Custom Built"],
+      ["Lead Routing", "Automated"],
+      ["Reporting", "Real-Time"],
+      ["Maintenance", "Handled For You"],
+    ],
+    cta: "Open Omnipulse ↗",
+    href: "https://omnipulse-web.vercel.app",
+  },
+  {
+    tag: "LANDING PAGES",
+    rows: [
+      ["Hero Motion", "3D / Scroll-Story"],
+      ["Launch Speed", "5 to 10 Days"],
+      ["Hosting & SSL", "Included"],
+      ["Ad Ready", "High Conversion"],
+    ],
+    cta: "Start Your Page →",
+    href: "#contact",
+  },
+];
+
+const solShowcase = document.getElementById("solutions-showcase");
+if (solShowcase) {
+  const navBtns = solShowcase.querySelectorAll(".acc-nav-item");
+  const items = solShowcase.querySelectorAll(".acc-item");
+  const panelTag = document.getElementById("sol-panel-tag");
+  const panelRows = document.getElementById("sol-panel-rows");
+  const panelLink = document.getElementById("sol-panel-link");
+
+  function setSol(idx) {
+    navBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
+    items.forEach((it, i) => it.classList.toggle("active", i === idx));
+    const d = solData[idx];
+    if (!d) return;
+    if (panelTag) panelTag.textContent = d.tag;
+    if (panelRows) {
+      panelRows.innerHTML = d.rows
+        .map(([k, v]) => `<div><span>${k}</span><strong>${v}</strong></div>`)
+        .join("");
+    }
+    if (panelLink) {
+      panelLink.textContent = d.cta;
+      panelLink.href = d.href;
+      if (d.href.startsWith("http")) {
+        panelLink.target = "_blank";
+        panelLink.rel = "noopener noreferrer";
+      } else {
+        panelLink.removeAttribute("target");
+        panelLink.removeAttribute("rel");
+      }
+    }
+  }
+
+  navBtns.forEach((b) =>
+    b.addEventListener("click", () => setSol(Number(b.dataset.sol)))
+  );
+  items.forEach((it) => {
+    const trig = it.querySelector(".acc-trigger");
+    if (trig) trig.addEventListener("click", () => setSol(Number(it.dataset.sol)));
+  });
+
+  const solSection = document.getElementById("solutions");
+  let activeSol = 0;
+  if (solSection) {
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (window.innerWidth <= 1080) return;
+        const rect = solSection.getBoundingClientRect();
+        const total = solSection.offsetHeight - window.innerHeight;
+        if (total <= 0) return;
+        const p = Math.min(Math.max(-rect.top / total, 0), 0.999);
+        const nextIdx = Math.min(solData.length - 1, Math.floor(p * solData.length));
+        if (nextIdx !== activeSol) {
+          activeSol = nextIdx;
+          setSol(nextIdx);
+        }
+      },
+      { passive: true }
+    );
+  }
 }
