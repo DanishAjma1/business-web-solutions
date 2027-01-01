@@ -234,8 +234,11 @@ const reelNiches = [
   },
   {
     niche: "Real Estate",
-    img: "images/realestate.jpg",
-    sites: [{ name: "PropTech Real Estate", desc: "Property listings & buyer lead capture.", img: "images/realestate.jpg", url: "https://real-estate-web-demo-nine.vercel.app" }],
+    img: "images/alden-vale.jpg",
+    sites: [
+      { name: "Alden & Vale Luxury Estates", desc: "Architectural residences with scroll-scrubbed stories & private advisory.", img: "images/alden-vale.jpg", url: "https://alden-and-vale.vercel.app" },
+      { name: "PropTech Real Estate", desc: "Property listings & buyer lead capture.", img: "images/realestate.jpg", url: "https://real-estate-web-demo-nine.vercel.app" },
+    ],
   },
   {
     niche: "Fitness & Gym",
